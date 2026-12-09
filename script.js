@@ -290,14 +290,14 @@
   const sticky = $(".sticky-cta");
   const target = $("#preinscripcion");
   if (sticky && "IntersectionObserver" in window) {
-    // se esconde mientras se ve el botón del inicio o el formulario
+    // se esconde mientras se ve la portada o el formulario
     const visible = new Set();
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => en.isIntersecting ? visible.add(en.target) : visible.delete(en.target));
       sticky.classList.toggle("is-hidden", visible.size > 0);
     }, { rootMargin: "0px 0px -15% 0px" });
     io.observe(target);
-    io.observe($(".stage__cta"));
+    io.observe($(".hero")); // y mientras se ve la portada entera
   }
 
   buildCal();
