@@ -104,27 +104,33 @@
 
       <div class="tickets">
         <article class="ticket" style="--c: var(--lila); --c-ink: #5a3f93">
-          <div class="ticket__stub"><span>Step</span><b>1</b></div>
+          <div class="ticket__shape">
+            <div class="ticket__stub"><span>Step</span><b>1</b></div>
           <div class="ticket__body">
             <h3>6 a 8 años</h3>
             <p class="ticket__time">9.30 a 12.30 h</p>
             <p class="ticket__days">Lunes, miércoles y jueves</p>
           </div>
+          </div>
         </article>
         <article class="ticket" style="--c: var(--agua); --c-ink: #11707a">
-          <div class="ticket__stub"><span>Step</span><b>2</b></div>
+          <div class="ticket__shape">
+            <div class="ticket__stub"><span>Step</span><b>2</b></div>
           <div class="ticket__body">
             <h3>9 a 11 años</h3>
             <p class="ticket__time">9.30 a 12.30 h</p>
             <p class="ticket__days">Lunes, miércoles y jueves</p>
           </div>
+          </div>
         </article>
         <article class="ticket" style="--c: var(--verde); --c-ink: #17803f">
-          <div class="ticket__stub"><span>Step</span><b>3</b></div>
+          <div class="ticket__shape">
+            <div class="ticket__stub"><span>Step</span><b>3</b></div>
           <div class="ticket__body">
             <h3>12 a 17 años</h3>
             <p class="ticket__time">10.00 a 12.30 h</p>
             <p class="ticket__days">Lunes, miércoles y jueves</p>
+          </div>
           </div>
         </article>
       </div>
@@ -187,11 +193,11 @@
               <label><input type="radio" name="modo" value="dia"><span>Día suelto</span></label>
               <label><input type="radio" name="modo" value="semana"><span>Semana</span></label>
               <label><input type="radio" name="modo" value="quincena"><span>Quincena</span></label>
-              <label><input type="radio" name="modo" value="mes" checked><span>Mes completo</span></label>
+              <label><input type="radio" name="modo" value="mes"><span>Mes completo</span></label>
             </div>
             <p class="cal__hint" id="cal-hint" aria-live="polite"></p>
             <div class="cal" id="cal" aria-label="Calendario de enero 2027"></div>
-            <p class="field__error" id="err-dias" hidden>Elegí al menos un día en el calendario.</p>
+            <p class="field__error" id="err-dias" hidden>Elegí cuántos días y marcalos en el calendario.</p>
           </fieldset>
 
           <!-- 3. Adulto -->
@@ -234,7 +240,8 @@
 
         <!-- Entrada en vivo -->
         <aside class="pass" aria-label="Así queda tu preinscripción">
-          <div class="pass__card" id="pass">
+          <div class="pass__card" id="pass" hidden>
+           <div class="pass__shape">
             <div class="pass__top">
               <span>SBS Broadway Camp</span>
               <span>Enero 2027</span>
@@ -243,13 +250,14 @@
             <p class="pass__names" id="pass-names">Tu artista</p>
             <ul class="pass__kids" id="pass-kids"></ul>
             <div class="pass__grid">
-              <div><span>Función</span><b id="pass-modo">Mes completo</b></div>
-              <div><span>Mañanas</span><b id="pass-count">12</b></div>
+              <div><span>Función</span><b id="pass-modo">—</b></div>
+              <div><span>Mañanas</span><b id="pass-count">—</b></div>
               <div><span>Teatro</span><b>El SUM de Tigre</b></div>
               <div><span>Dirección</span><b>Av. Liniers 1988</b></div>
             </div>
             <div class="pass__tear" aria-hidden="true"></div>
-            <p class="pass__dates" id="pass-dates">4 al 28 de enero</p>
+            <p class="pass__dates" id="pass-dates">Elegí los días en el calendario</p>
+           </div>
           </div>
 
           <button type="submit" form="form" class="btn btn--wa">

@@ -68,8 +68,9 @@
         <span class="check__label">¿Ya va a Step by Step durante el año?</span>
         <div class="check">
           ${["No", "Sí, en Tigre", "Sí, en Pilar", "Sí, en Hindú Club"].map((t, i) =>
-            `<label><input type="radio" name="kid-sbs-${id}" value="${t}" ${i === 0 ? "checked" : ""}><span>${t}</span></label>`).join("")}
+            `<label><input type="radio" name="kid-sbs-${id}" value="${t}"><span>${t}</span></label>`).join("")}
         </div>
+        <em class="field__error kid__sbs-err" hidden>Contanos si ya va a Step by Step.</em>
       </div>`;
     kidsBox.appendChild(div);
     renumber();
@@ -96,15 +97,15 @@
     return $$(".kid", kidsBox).map(k => {
       const nombre = $("[name=kid-nombre]", k).value.trim();
       const edad = parseInt($("[name=kid-edad]", k).value, 10);
-      const sbs = ($("input[type=radio]:checked", k) || {}).value || "No";
+      const sbs = ($("input[type=radio]:checked", k) || {}).value || "";
       return { el: k, nombre, edad, sbs, grupo: grupoDe(edad) };
     });
   }
 
   /* ===== Calendario ===== */
   const cal = $("#cal");
-  let modo = "mes";
-  let sel = new Set(TODOS);
+  let modo = null;      // nada elegido de entrada
+  let sel = new Set();
 
   function buildCal() {
     let html = `<div class="cal__head"><span></span>${DIAS.map(d => `<span>${d}</span>`).join("")}</div>`;
@@ -124,6 +125,7 @@
     const day = e.target.closest(".cal__day");
     const wk = e.target.closest(".cal__wk");
     if (!day && !wk) return;
+    if (!modo) { modo = "dia"; $("input[name=modo][value=dia]").checked = true; }
     const d = day ? +day.dataset.d : null;
     const w = day ? semanaDe(d) : +wk.dataset.w;
     if (modo === "dia") {
@@ -142,6 +144,7 @@
     semana: "Tocá cualquier día de la semana que elijas.",
     quincena: "Tocá un día de la primera o de la segunda quincena.",
     mes: "Las 12 mañanas, del lunes 4 al jueves 28 de enero.",
+    null: "Elegí arriba cuántos días, o tocá directamente los días sueltos que quieras.",
   };
 
   $$("input[name=modo]").forEach(r => r.addEventListener("change", () => {
@@ -180,6 +183,7 @@
 
   /* ===== Entrada en vivo ===== */
   const pass = $("#pass");
+  const form = $("#form");
   function update(pop) {
     $$(".cal__day", cal).forEach(b => {
       const on = sel.has(+b.dataset.d);
@@ -199,21 +203,36 @@
       else { g.innerHTML = `<i></i><span>Elegí la edad y te decimos el grupo</span>`; }
     });
 
+    // "¿Cómo nos conociste?" solo si todos contestaron que todavía no van
     const origen = $("#origen");
-    if (origen) origen.hidden = kids.some(k => k.sbs !== "No");
+    if (origen) origen.hidden = !kids.every(k => k.sbs === "No");
+    kids.forEach(k => { if (k.sbs) $(".kid__sbs-err", k.el).hidden = true; });
+
+    // la entrada aparece recién cuando se empieza a completar
+    const f = form.elements;
+    const empezo = modo || kids.some(k => k.nombre || k.edad || k.sbs) ||
+      ["adulto", "adulto2", "cel", "mail"].some(n => f[n].value.trim());
+    if (empezo && pass.hidden) { pass.hidden = false; pop = true; }
 
     const nombres = kids.map(k => k.nombre.split(" ")[0]).filter(Boolean);
     $("#pass-names").textContent = nombres.length ? listar(nombres) : (kids.length > 1 ? "Tus artistas" : "Tu artista");
     $("#pass-kids").innerHTML = kids.filter(k => k.grupo)
       .map(k => `<li style="--c:${k.grupo.color}">${k.grupo.step} · ${k.grupo.nombre}</li>`).join("");
-    $("#pass-modo").textContent = MODOS[modo];
+    $("#pass-modo").textContent = MODOS[modo] || "—";
     $("#pass-count").textContent = sel.size || "—";
     $("#pass-dates").textContent = textoFechas() || "Elegí los días en el calendario";
-    if (pop) { pass.classList.remove("pop"); void pass.offsetWidth; pass.classList.add("pop"); }
+    if (!pass.hidden) placeNotches();
+    if (pop && !pass.hidden) { pass.classList.remove("pop"); void pass.offsetWidth; pass.classList.add("pop"); }
   }
 
+  // los recortes de la entrada van a la altura de la línea punteada
+  function placeNotches() {
+    const shape = $(".pass__shape", pass), tear = $(".pass__tear", pass);
+    shape.style.setProperty("--ty", tear.offsetTop + "px");
+  }
+  addEventListener("resize", () => { if (!pass.hidden) placeNotches(); });
+
   /* ===== Mensaje y envío ===== */
-  const form = $("#form");
   form.addEventListener("input", () => update());
   form.addEventListener("change", () => update());
 
@@ -258,12 +277,15 @@
     readKids().forEach(k => {
       check($("[name=kid-nombre]", k.el), !k.nombre);
       check($("[name=kid-edad]", k.el), !k.edad);
+      const err = $(".kid__sbs-err", k.el);
+      err.hidden = !!k.sbs;
+      if (!k.sbs && !primero) primero = $(".check", k.el);
     });
     check(form.elements.adulto, !form.elements.adulto.value.trim());
     check(form.elements.adulto2, !form.elements.adulto2.value.trim());
     check(form.elements.cel, form.elements.cel.value.replace(/\D/g, "").length < 8);
     check(form.elements.mail, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.mail.value.trim()));
-    const sinDias = sel.size === 0;
+    const sinDias = !modo || sel.size === 0;
     $("#err-dias").hidden = !sinDias;
     if (sinDias && !primero) primero = cal;
     if (primero) { primero.scrollIntoView({ behavior: "smooth", block: "center" }); primero.focus && primero.focus({ preventScroll: true }); }
