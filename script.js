@@ -6,36 +6,15 @@
   const DIAS = ["Lun", "Mié", "Jue"]; // confirmado el 2026-12-09
   const SEMANAS = [[4, 6, 7], [11, 13, 14], [18, 20, 21], [25, 27, 28]];
   const GRUPOS = [
-    { step: "Step 1", min: 6, max: 8, nombre: "6 a 8 años", horario: "9.30 a 12.30 h", color: "#b9a6f0" },
-    { step: "Step 2", min: 9, max: 11, nombre: "9 a 11 años", horario: "9.30 a 12.30 h", color: "#5ccbd3" },
-    { step: "Step 3", min: 12, max: 17, nombre: "12 a 17 años", horario: "10.00 a 12.30 h", color: "#4fd17e" },
+    { step: "Step 1", min: 6, max: 8, nombre: "6 a 8 años", horario: "9.30 a 12.30 h", color: "#b9a6dc" },
+    { step: "Step 2", min: 9, max: 11, nombre: "9 a 11 años", horario: "9.30 a 12.30 h", color: "#5abcc5" },
+    { step: "Step 3", min: 12, max: 17, nombre: "12 a 17 años", horario: "10.00 a 12.30 h", color: "#3ccf78" },
   ];
   const MODOS = { dia: "Día suelto", semana: "Semana", quincena: "Quincena", mes: "Mes completo" };
   const TODOS = SEMANAS.flat();
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-
-  /* ===== Lamparitas alrededor del cartel ===== */
-  const bulbs = $(".marquee__bulbs");
-  function placeBulbs() {
-    if (!bulbs) return;
-    bulbs.innerHTML = "";
-    const w = bulbs.clientWidth, h = bulbs.clientHeight, gap = 22;
-    const pts = [];
-    const nx = Math.max(2, Math.round(w / gap)), ny = Math.max(2, Math.round(h / gap));
-    // recorrido en orden (arriba, derecha, abajo, izquierda) para que titilen alternadas
-    for (let i = 0; i < nx; i++) pts.push([(i / nx) * w, 0]);
-    for (let j = 0; j < ny; j++) pts.push([w, (j / ny) * h]);
-    for (let i = nx; i > 0; i--) pts.push([(i / nx) * w, h]);
-    for (let j = ny; j > 0; j--) pts.push([0, (j / ny) * h]);
-    const frag = document.createDocumentFragment();
-    pts.forEach(([x, y]) => { const b = document.createElement("b"); b.style.left = x + "px"; b.style.top = y + "px"; frag.appendChild(b); });
-    bulbs.appendChild(frag);
-  }
-  placeBulbs();
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(placeBulbs, 150); });
-  document.fonts && document.fonts.ready.then(placeBulbs);
 
   /* ===== Chicos ===== */
   const kidsBox = $("#kids");
