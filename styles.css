@@ -100,9 +100,8 @@ p { margin: 0 0 1em; }
 .lockup small { font-size: .56rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-top: 2px; }
 
 .camp-logo { display: inline-flex; align-items: center; gap: clamp(10px, 2vw, 18px); text-align: left; }
-.sun { width: clamp(96px, 14vw, 140px); height: auto; flex: none; overflow: visible; }
-.sun__rays { transform-origin: 60px 60px; animation: spin 50s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.sun { width: clamp(96px, 14vw, 140px); height: auto; flex: none; animation: sun-in .9s .15s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes sun-in { from { transform: scale(.6) rotate(-25deg); opacity: 0; } }
 .camp-logo__name { font-family: var(--display); font-weight: 800; color: var(--teal); line-height: .98; font-size: clamp(2.2rem, 6.4vw, 4.4rem); letter-spacing: -0.01em; font-variation-settings: "SOFT" 100, "WONK" 0; }
 .camp-logo__name span { display: block; }
 
