@@ -76,7 +76,7 @@
 
       <div class="hero__inner wrap">
         <p class="hero__start">Comienzo: lunes 4 de enero</p>
-        <p class="hero__lead">Tres mañanas por semana de teatro musical en El SUM de Tigre, para chicos y chicas de 6 a 17 años.</p>
+        <p class="hero__lead">Tres mañanas por semana de teatro musical en El SUM de Tigre, para todas las edades.</p>
 
         <ul class="facts" aria-label="Datos del camp">
           <li><b>4 al 28</b><span>de enero 2027</span></li>
@@ -97,7 +97,7 @@
       <header class="section__head">
         <p class="eyebrow">Grupos mixtos</p>
         <h2 id="grupos-title">Un grupo para cada edad</h2>
-        <p class="section__intro">Los tres grupos van los mismos días. Cambia el horario: los más grandes arrancan media hora más tarde.</p>
+        <p class="section__intro">Los tres grupos van los mismos días. Cambia el horario: los más grandes empiezan media hora más tarde.</p>
       </header>
 
       <div class="tickets">
@@ -141,7 +141,7 @@
         <header class="section__head">
           <p class="eyebrow">Vení cuando puedas</p>
           <h2 id="modo-title">Elegí cuántos días</h2>
-          <p class="section__intro">Si se van de vacaciones a mitad de mes o solo quieren probar, no hace falta tomar enero entero.</p>
+          <p class="section__intro">Si se van de vacaciones a mitad de mes o solo quieren probar, no hace falta venir enero entero.</p>
         </header>
         <ol class="modes">
           <li style="--c: var(--lila)"><span class="modes__n">1</span><h3>Día suelto</h3><p>Elegís los días que quieras del calendario. Ideal para probar.</p></li>
@@ -157,8 +157,8 @@
     <section id="preinscripcion" class="section wrap" aria-labelledby="form-title">
       <header class="section__head">
         <p class="eyebrow">Preinscripción</p>
-        <h2 id="form-title">Reservá tu lugar en el elenco</h2>
-        <p class="section__intro">Completás esto, se abre WhatsApp con el mensaje armado y lo mandás. Te contestamos con el valor. La inscripción queda hecha cuando abonás la seña del 15&nbsp;%.</p>
+        <h2 id="form-title">Reservá tu lugar en el Camp</h2>
+        <p class="section__intro">Al completar el formulario, serás redirigido a WhatsApp con el mensaje armado y listo para enviar. Te responderemos a la brevedad con valores. La inscripción queda finalizada al abonar la seña del 15&nbsp;%.</p>
       </header>
 
       <div class="booking">
@@ -202,31 +202,45 @@
           <fieldset class="step">
             <legend><span class="step__n">3</span> Adultos responsables</legend>
             <div class="row">
-              <label class="field">
-                <span>Adulto responsable 1</span>
-                <input name="adulto" autocomplete="name" placeholder="Nombre y apellido" required>
-                <em class="field__error" hidden>Falta el nombre.</em>
-              </label>
-              <label class="field">
-                <span>Adulto responsable 2</span>
-                <input name="adulto2" autocomplete="off" placeholder="Nombre y apellido" required>
-                <em class="field__error" hidden>Falta el segundo adulto.</em>
-              </label>
-            </div>
-            <div class="row">
-              <label class="field">
-                <span>Celular de contacto</span>
-                <input name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 1234-5678" required>
-                <em class="field__error" hidden>Falta un celular para contactarte.</em>
-              </label>
-              <label class="field">
-                <span>Correo</span>
-                <input name="mail" type="email" inputmode="email" autocomplete="email" placeholder="nombre@gmail.com" required>
-                <em class="field__error" hidden>Revisá el correo.</em>
-              </label>
+              <div class="adult" role="group" aria-labelledby="adulto-t">
+                <p class="adult__t" id="adulto-t">Adulto responsable 1</p>
+                <label class="field">
+                  <span>Nombre y apellido</span>
+                  <input name="adulto" autocomplete="name" required>
+                  <em class="field__error" hidden>Falta el nombre.</em>
+                </label>
+                <label class="field">
+                  <span>Celular</span>
+                  <input name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 1234-5678" required>
+                  <em class="field__error" hidden>Falta un celular de contacto.</em>
+                </label>
+                <label class="field">
+                  <span>Correo</span>
+                  <input name="mail" type="email" inputmode="email" autocomplete="email" placeholder="nombre@gmail.com" required>
+                  <em class="field__error" hidden>Revisá el correo.</em>
+                </label>
+              </div>
+              <div class="adult" role="group" aria-labelledby="adulto2-t">
+                <p class="adult__t" id="adulto2-t">Adulto responsable 2</p>
+                <label class="field">
+                  <span>Nombre y apellido</span>
+                  <input name="adulto2" autocomplete="off" required>
+                  <em class="field__error" hidden>Falta el nombre.</em>
+                </label>
+                <label class="field">
+                  <span>Celular</span>
+                  <input name="cel2" type="tel" inputmode="tel" autocomplete="off" placeholder="11 1234-5678" required>
+                  <em class="field__error" hidden>Falta un celular de contacto.</em>
+                </label>
+                <label class="field">
+                  <span>Correo</span>
+                  <input name="mail2" type="email" inputmode="email" autocomplete="off" placeholder="nombre@gmail.com" required>
+                  <em class="field__error" hidden>Revisá el correo.</em>
+                </label>
+              </div>
             </div>
             <label class="field">
-              <span>¿Algo de salud o alergias que tengamos que saber? <small>(opcional)</small></span>
+              <span>¿Temas de salud o alergias que debamos saber? <small>(opcional)</small></span>
               <input name="salud" placeholder="Ej.: celíaca, asma, alergia a…">
             </label>
             <label class="field">
@@ -244,13 +258,13 @@
               <span>SBS Broadway Camp</span>
               <span>Enero 2027</span>
             </div>
-            <p class="pass__label">Entrada para</p>
+            <p class="pass__label">Cupo para</p>
             <p class="pass__names" id="pass-names">Tu artista</p>
             <ul class="pass__kids" id="pass-kids"></ul>
             <div class="pass__grid">
-              <div><span>Función</span><b id="pass-modo">—</b></div>
-              <div><span>Mañanas</span><b id="pass-count">—</b></div>
-              <div><span>Teatro</span><b>El SUM de Tigre</b></div>
+              <div><span>Modalidad</span><b id="pass-modo">—</b></div>
+              <div><span>Cantidad</span><b id="pass-count">—</b></div>
+              <div><span>Ubicación</span><b>El SUM de Tigre</b></div>
               <div><span>Dirección</span><b>Av. Liniers 1988</b></div>
             </div>
             <div class="pass__tear" aria-hidden="true"></div>
@@ -273,7 +287,7 @@
     <section class="section section--paper" aria-labelledby="sede-title">
       <div class="wrap venue">
         <div>
-          <p class="eyebrow">El teatro</p>
+          <p class="eyebrow">Ubicación</p>
           <h2 id="sede-title">El SUM de Tigre</h2>
           <p class="venue__addr">Av. Liniers 1988, Tigre</p>
           <p>Es nuestra sede de Tigre durante el año, así que los alumnos de S1, S2 y S3 de Tigre ya la conocen. Este verano el camp se hace solo acá.</p>
@@ -292,8 +306,8 @@
         <h2 id="faq-title">Preguntas que nos hacen</h2>
       </header>
       <details>
-        <summary>¿Cuánto sale?</summary>
-        <p>Depende de si tomás un día suelto, una semana, una quincena o el mes completo. Mandá la preinscripción y te pasamos el valor por WhatsApp.</p>
+        <summary>¿Cuánto es el arancel?</summary>
+        <p>Depende de si venís un día suelto, una semana, una quincena o el mes completo. Mandá la preinscripción y te pasamos el valor por WhatsApp.</p>
       </details>
       <details>
         <summary>¿La preinscripción ya reserva el lugar?</summary>

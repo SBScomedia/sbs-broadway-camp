@@ -119,11 +119,11 @@
   });
 
   const hints = {
-    dia: "Tocá los días que quieras. Tocá \"Semana\" para marcar los tres de una vez.",
-    semana: "Tocá cualquier día de la semana que elijas.",
-    quincena: "Tocá un día de la primera o de la segunda quincena.",
+    dia: "Seleccioná los días que quieras, o \"Semana\" para marcar los tres de una vez.",
+    semana: "Seleccioná cualquier día de la semana que elijas.",
+    quincena: "Seleccioná un día de la primera o de la segunda quincena.",
     mes: "Las 12 mañanas, del lunes 4 al jueves 28 de enero.",
-    null: "Elegí arriba cuántos días, o tocá directamente los días sueltos que quieras.",
+    null: "Elegí arriba cuántos días, o seleccioná directamente los días sueltos que quieras.",
   };
 
   $$("input[name=modo]").forEach(r => r.addEventListener("change", () => {
@@ -190,7 +190,7 @@
     // la entrada aparece recién cuando se empieza a completar
     const f = form.elements;
     const empezo = modo || kids.some(k => k.nombre || k.edad || k.sbs) ||
-      ["adulto", "adulto2", "cel", "mail"].some(n => f[n].value.trim());
+      ["adulto", "cel", "mail", "adulto2", "cel2", "mail2"].some(n => f[n].value.trim());
     if (empezo && pass.hidden) { pass.hidden = false; pop = true; }
 
     const nombres = kids.map(k => k.nombre.split(" ")[0]).filter(Boolean);
@@ -198,7 +198,7 @@
     $("#pass-kids").innerHTML = kids.filter(k => k.grupo)
       .map(k => `<li style="--c:${k.grupo.color}">${k.grupo.step} · ${k.grupo.nombre}</li>`).join("");
     $("#pass-modo").textContent = MODOS[modo] || "—";
-    $("#pass-count").textContent = sel.size || "—";
+    $("#pass-count").textContent = sel.size ? `${sel.size} ${sel.size === 1 ? "día" : "días"}` : "—";
     $("#pass-dates").textContent = textoFechas() || "Elegí los días en el calendario";
     if (!pass.hidden) placeNotches();
     if (pop && !pass.hidden) { pass.classList.remove("pop"); void pass.offsetWidth; pass.classList.add("pop"); }
@@ -228,8 +228,9 @@
     let t = `Hola! Quiero preinscribir a ${quien} al SBS Broadway Camp (enero 2027, El SUM de Tigre).\n\n`;
     t += `*${plural ? "Chicos" : "Artista"}*\n${lineas.join("\n")}\n\n`;
     t += `*Período:* ${periodo()} (${sel.size} ${sel.size === 1 ? "mañana" : "mañanas"})\n\n`;
-    t += `*Adulto responsable 1:* ${f.adulto.value.trim()}\n*Adulto responsable 2:* ${f.adulto2.value.trim()}\n`;
-    t += `*Celular:* ${f.cel.value.trim()}\n*Correo:* ${f.mail.value.trim()}\n`;
+    [["1", "adulto", "cel", "mail"], ["2", "adulto2", "cel2", "mail2"]].forEach(([n, nom, cel, mail]) => {
+      t += `*Adulto responsable ${n}:* ${f[nom].value.trim()}\nCelular: ${f[cel].value.trim()}\nCorreo: ${f[mail].value.trim()}\n\n`;
+    });
     if (f.salud.value.trim()) t += `*Salud / alergias:* ${f.salud.value.trim()}\n`;
     if (!$("#origen").hidden) {
       const o = (form.querySelector("input[name=origen]:checked") || {}).value;
@@ -237,7 +238,7 @@
       if (o || quien) t += `*Cómo nos conoció:* ${[o, quien].filter(Boolean).join(". ")}\n`;
     }
     if (f.comentario.value.trim()) t += `*Comentario:* ${f.comentario.value.trim()}\n`;
-    t += `\n¿Me pasan el valor y los datos para la seña? Gracias!`;
+    t = t.trimEnd() + `\n\n¿Me pasan el valor y los datos para la seña? Gracias!`;
     return t;
   }
 
@@ -260,13 +261,15 @@
       err.hidden = !!k.sbs;
       if (!k.sbs && !primero) primero = $(".check", k.el);
     });
-    check(form.elements.adulto, !form.elements.adulto.value.trim());
-    check(form.elements.adulto2, !form.elements.adulto2.value.trim());
-    check(form.elements.cel, form.elements.cel.value.replace(/\D/g, "").length < 8);
-    check(form.elements.mail, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.mail.value.trim()));
     const sinDias = !modo || sel.size === 0;
     $("#err-dias").hidden = !sinDias;
     if (sinDias && !primero) primero = cal;
+    const f = form.elements;
+    [["adulto", "cel", "mail"], ["adulto2", "cel2", "mail2"]].forEach(([nom, cel, mail]) => {
+      check(f[nom], !f[nom].value.trim());
+      check(f[cel], f[cel].value.replace(/\D/g, "").length < 8);
+      check(f[mail], !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f[mail].value.trim()));
+    });
     if (primero) { primero.scrollIntoView({ behavior: "smooth", block: "center" }); primero.focus && primero.focus({ preventScroll: true }); }
     return !primero;
   }

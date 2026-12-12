@@ -94,7 +94,7 @@ p { margin: 0 0 1em; }
 .serp--d .serp__l { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 2.6s .1s ease-out forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
-.presents { display: flex; justify-content: center; align-items: flex-end; gap: 12px; margin: 0 0 26px; font-weight: 700; font-size: .82rem; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-2); }
+.presents { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0 0 26px; font-weight: 700; font-size: .82rem; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-2); }
 .lockup { display: inline-grid; justify-items: end; text-transform: none; letter-spacing: 0; color: #000; }
 .lockup .wordmark { font-size: 1.7rem; }
 .lockup small { font-size: .56rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-top: 2px; }
@@ -191,6 +191,8 @@ p { margin: 0 0 1em; }
 
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .row--kid { grid-template-columns: 1fr 120px; }
+.adult { min-width: 0; }
+.adult__t { margin: 0 0 12px; font-weight: 800; color: var(--teal); }
 .field { display: grid; gap: 6px; margin-bottom: 16px; min-width: 0; }
 .field > span { font-weight: 700; font-size: 1rem; }
 .field small { font-weight: 500; color: var(--muted); }
