@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SBS Broadway Camp · Colonia de teatro musical en Tigre · Enero 2027</title>
-  <meta name="description" content="Preinscripción al SBS Broadway Camp de Step by Step: colonia de teatro musical de 6 a 17 años en El SUM de Tigre (Av. Liniers 1988), del 4 al 28 de enero de 2027.">
+  <title>SBS Broadway Camp · Colonia de teatro musical en Tigre y Pilar · Enero 2027</title>
+  <meta name="description" content="Preinscripción al SBS Broadway Camp de Step by Step: colonia de teatro musical de 6 a 17 años en Tigre (El SUM, Av. Liniers 1988) y Pilar, del 4 al 28 de enero de 2027.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="SBS Broadway Camp · Enero 2027 en Tigre">
+  <meta property="og:title" content="SBS Broadway Camp · Enero 2027 en Tigre y Pilar">
   <meta property="og:description" content="Colonia de teatro musical de Step by Step. Preinscribite y te pasamos el valor por WhatsApp.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='%23121012'/%3E%3Ctext x='32' y='39' font-family='Georgia' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3ESBS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,11 +23,10 @@
     "startDate": "2027-01-04",
     "endDate": "2027-01-28",
     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "location": {
-      "@type": "Place",
-      "name": "El SUM de Tigre",
-      "address": {"@type": "PostalAddress", "streetAddress": "Av. Liniers 1988", "addressLocality": "Tigre", "addressRegion": "Buenos Aires", "addressCountry": "AR"}
-    },
+    "location": [
+      {"@type": "Place", "name": "El SUM de Tigre", "address": {"@type": "PostalAddress", "streetAddress": "Av. Liniers 1988", "addressLocality": "Tigre", "addressRegion": "Buenos Aires", "addressCountry": "AR"}},
+      {"@type": "Place", "name": "Sede Pilar", "address": {"@type": "PostalAddress", "addressLocality": "Pilar", "addressRegion": "Buenos Aires", "addressCountry": "AR"}}
+    ],
     "organizer": {"@type": "Organization", "name": "Step by Step Comedia Musical", "email": "comediamusicalsbs@gmail.com", "url": "https://www.instagram.com/sbscomediamusical/"}
   }
   </script>
@@ -76,12 +75,12 @@
 
       <div class="hero__inner wrap">
         <p class="hero__start">Comienzo: lunes 4 de enero</p>
-        <p class="hero__lead">Tres mañanas por semana de teatro musical en El SUM de Tigre, para todas las edades.</p>
+        <p class="hero__lead">Tres mañanas por semana de teatro musical en Tigre o Pilar, para todas las edades.</p>
 
         <ul class="facts" aria-label="Datos del camp">
           <li><b>4 al 28</b><span>de enero 2027</span></li>
           <li><b>Lun · Mié · Jue</b><span>por la mañana</span></li>
-          <li><b>El SUM de Tigre</b><span>Av. Liniers 1988</span></li>
+          <li><b>Tigre o Pilar</b><span>elegís la sede</span></li>
         </ul>
 
         <div class="stage__cta">
@@ -97,7 +96,7 @@
       <header class="section__head">
         <p class="eyebrow">Grupos mixtos</p>
         <h2 id="grupos-title">Un grupo para cada edad</h2>
-        <p class="section__intro">Los tres grupos van los mismos días. Cambia el horario: los más grandes empiezan media hora más tarde.</p>
+        <p class="section__intro">Los tres grupos van los mismos días, en Tigre y en Pilar. Cambia el horario: los más grandes empiezan media hora más tarde.</p>
       </header>
 
       <div class="tickets">
@@ -184,9 +183,20 @@
             </div>
           </fieldset>
 
-          <!-- 2. Modalidad -->
+          <!-- 2. Sede -->
           <fieldset class="step">
-            <legend><span class="step__n">2</span> ¿Cuántos días?</legend>
+            <legend><span class="step__n">2</span> ¿En qué sede?</legend>
+            <div class="seg seg--2" id="sedes" role="radiogroup" aria-label="Sede">
+              <label><input type="radio" name="sede" value="tigre"><span>Tigre</span></label>
+              <label><input type="radio" name="sede" value="pilar"><span>Pilar</span></label>
+            </div>
+            <p class="cal__hint sede__hint" id="sede-hint" aria-live="polite"></p>
+            <p class="field__error" id="err-sede" hidden>Elegí la sede.</p>
+          </fieldset>
+
+          <!-- 3. Modalidad -->
+          <fieldset class="step">
+            <legend><span class="step__n">3</span> ¿Cuántos días?</legend>
             <div class="seg" role="radiogroup" aria-label="Modalidad">
               <label><input type="radio" name="modo" value="dia"><span>Día suelto</span></label>
               <label><input type="radio" name="modo" value="semana"><span>Semana</span></label>
@@ -198,46 +208,25 @@
             <p class="field__error" id="err-dias" hidden>Elegí cuántos días y marcalos en el calendario.</p>
           </fieldset>
 
-          <!-- 3. Adulto -->
+          <!-- 4. Adulto -->
           <fieldset class="step">
-            <legend><span class="step__n">3</span> Adultos responsables</legend>
+            <legend><span class="step__n">4</span> Adulto responsable</legend>
+            <label class="field">
+              <span>Nombre y apellido</span>
+              <input name="adulto" autocomplete="name" required>
+              <em class="field__error" hidden>Falta el nombre.</em>
+            </label>
             <div class="row">
-              <div class="adult" role="group" aria-labelledby="adulto-t">
-                <p class="adult__t" id="adulto-t">Adulto responsable 1</p>
-                <label class="field">
-                  <span>Nombre y apellido</span>
-                  <input name="adulto" autocomplete="name" required>
-                  <em class="field__error" hidden>Falta el nombre.</em>
-                </label>
-                <label class="field">
-                  <span>Celular</span>
-                  <input name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 1234-5678" required>
-                  <em class="field__error" hidden>Falta un celular de contacto.</em>
-                </label>
-                <label class="field">
-                  <span>Correo</span>
-                  <input name="mail" type="email" inputmode="email" autocomplete="email" placeholder="nombre@gmail.com" required>
-                  <em class="field__error" hidden>Revisá el correo.</em>
-                </label>
-              </div>
-              <div class="adult" role="group" aria-labelledby="adulto2-t">
-                <p class="adult__t" id="adulto2-t">Adulto responsable 2</p>
-                <label class="field">
-                  <span>Nombre y apellido</span>
-                  <input name="adulto2" autocomplete="off" required>
-                  <em class="field__error" hidden>Falta el nombre.</em>
-                </label>
-                <label class="field">
-                  <span>Celular</span>
-                  <input name="cel2" type="tel" inputmode="tel" autocomplete="off" placeholder="11 1234-5678" required>
-                  <em class="field__error" hidden>Falta un celular de contacto.</em>
-                </label>
-                <label class="field">
-                  <span>Correo</span>
-                  <input name="mail2" type="email" inputmode="email" autocomplete="off" placeholder="nombre@gmail.com" required>
-                  <em class="field__error" hidden>Revisá el correo.</em>
-                </label>
-              </div>
+              <label class="field">
+                <span>Celular</span>
+                <input name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 1234-5678" required>
+                <em class="field__error" hidden>Falta un celular de contacto.</em>
+              </label>
+              <label class="field">
+                <span>Correo</span>
+                <input name="mail" type="email" inputmode="email" autocomplete="email" placeholder="nombre@gmail.com" required>
+                <em class="field__error" hidden>Revisá el correo.</em>
+              </label>
             </div>
             <label class="field">
               <span>¿Temas de salud o alergias que debamos saber? <small>(opcional)</small></span>
@@ -264,8 +253,8 @@
             <div class="pass__grid">
               <div><span>Modalidad</span><b id="pass-modo">—</b></div>
               <div><span>Cantidad</span><b id="pass-count">—</b></div>
-              <div><span>Ubicación</span><b>El SUM de Tigre</b></div>
-              <div><span>Dirección</span><b>Av. Liniers 1988</b></div>
+              <div><span>Ubicación</span><b id="pass-sede">—</b></div>
+              <div><span>Dirección</span><b id="pass-dir">—</b></div>
             </div>
             <div class="pass__tear" aria-hidden="true"></div>
             <p class="pass__dates" id="pass-dates">Elegí los días en el calendario</p>
@@ -284,17 +273,33 @@
     </section>
 
     <!-- SEDE -->
-    <section class="section section--paper" aria-labelledby="sede-title">
-      <div class="wrap venue">
-        <div>
+    <section id="sedes-camp" class="section section--paper" aria-labelledby="sede-title">
+      <div class="wrap">
+        <header class="section__head">
           <p class="eyebrow">Ubicación</p>
-          <h2 id="sede-title">El SUM de Tigre</h2>
-          <p class="venue__addr">Av. Liniers 1988, Tigre</p>
-          <p>Es nuestra sede de Tigre durante el año, así que los alumnos de S1, S2 y S3 de Tigre ya la conocen. Este verano el camp se hace solo acá.</p>
-          <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=Av.+Liniers+1988,+Tigre,+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar <span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only"> (abre Google Maps en otra pestaña)</span></a>
-        </div>
-        <div class="venue__map">
-          <iframe title="Mapa de El SUM de Tigre, Av. Liniers 1988" src="https://www.google.com/maps?q=Av.+Liniers+1988,+Tigre,+Buenos+Aires&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <h2 id="sede-title">Dos sedes, el mismo camp</h2>
+          <p class="section__intro">En Tigre y en Pilar es la misma propuesta: mismos días, mismos grupos y mismos horarios. Elegís la que te quede más cómoda.</p>
+        </header>
+        <div class="venues">
+          <article class="venue-card" style="--c: var(--agua)">
+            <div class="venue__map">
+              <iframe title="Mapa de El SUM de Tigre, Av. Liniers 1988" src="https://www.google.com/maps?q=Av.+Liniers+1988,+Tigre,+Buenos+Aires&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="venue-card__body">
+              <h3>Tigre</h3>
+              <p class="venue__addr">El SUM, Av. Liniers 1988</p>
+              <p>Es nuestra sede de Tigre durante el año, así que los alumnos de Tigre ya la conocen.</p>
+              <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=Av.+Liniers+1988,+Tigre,+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar <span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only"> (abre Google Maps en otra pestaña)</span></a>
+            </div>
+          </article>
+          <article class="venue-card" style="--c: var(--lila)">
+            <div class="venue-card__body">
+              <h3>Pilar</h3>
+              <p class="venue__addr">Ubicación a consultar</p>
+              <p>Escribinos y te pasamos la ubicación por WhatsApp.</p>
+              <a class="btn btn--primary" href="https://wa.me/5491141989954?text=Hola!%20Quer%C3%ADa%20consultar%20la%20ubicaci%C3%B3n%20del%20SBS%20Broadway%20Camp%20en%20Pilar." target="_blank" rel="noopener">Consultar ubicación <span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only"> de Pilar (abre WhatsApp en otra pestaña)</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -318,8 +323,8 @@
         <p>Sí. Los grupos son mixtos y van los mismos días, así que los traés juntos. En el formulario sumás a cada uno y el grupo (Step 1, 2 o 3) sale solo según la edad.</p>
       </details>
       <details>
-        <summary>¿Hay camp en Pilar o en el Hindú Club?</summary>
-        <p>Este enero, no: el Broadway Camp es solo en la sede de Tigre.</p>
+        <summary>¿En qué sedes se hace el camp?</summary>
+        <p>Este enero, en Tigre (El SUM, Av. Liniers 1988) y en Pilar, con los mismos días y horarios. La ubicación de Pilar la consultás por WhatsApp.</p>
       </details>
       <details>
         <summary>Tengo otra duda, ¿dónde les escribo?</summary>

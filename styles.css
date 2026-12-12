@@ -173,7 +173,7 @@ p { margin: 0 0 1em; }
 .booking { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
 .form { display: grid; gap: 24px; min-width: 0; }
 .step { border: 2px solid var(--ink); border-radius: var(--radius); padding: 26px clamp(18px, 3vw, 28px) 28px; margin: 0; background: #fff; min-width: 0; box-shadow: 5px 5px 0 var(--c); }
-.step:nth-of-type(1) { --c: var(--lila); } .step:nth-of-type(2) { --c: var(--agua); } .step:nth-of-type(3) { --c: var(--verde); }
+.step:nth-of-type(1) { --c: var(--lila); } .step:nth-of-type(2) { --c: var(--agua); } .step:nth-of-type(3) { --c: var(--verde); } .step:nth-of-type(4) { --c: var(--amarillo); }
 .step legend { float: left; width: 100%; font-family: var(--display); font-weight: 800; font-size: 1.4rem; line-height: 1.15; padding: 0; margin: 0 0 20px; display: flex; align-items: center; gap: 12px; }
 .step legend + * { clear: both; }
 .step__n { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c); color: var(--ink); border: 2px solid var(--ink); font-size: 1.05rem; flex: none; }
@@ -191,8 +191,6 @@ p { margin: 0 0 1em; }
 
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .row--kid { grid-template-columns: 1fr 120px; }
-.adult { min-width: 0; }
-.adult__t { margin: 0 0 12px; font-weight: 800; color: var(--teal); }
 .field { display: grid; gap: 6px; margin-bottom: 16px; min-width: 0; }
 .field > span { font-weight: 700; font-size: 1rem; }
 .field small { font-weight: 500; color: var(--muted); }
@@ -217,6 +215,8 @@ p { margin: 0 0 1em; }
 .check__label { font-weight: 700; font-size: 1rem; margin-bottom: 10px; display: block; }
 
 .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; background: var(--paper-2); border-radius: 16px; border: 2px solid var(--ink); margin-bottom: 18px; }
+.seg--2 { grid-template-columns: 1fr 1fr; }
+.sede__hint { margin-bottom: 0; }
 .seg label { cursor: pointer; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
 .seg span { display: grid; place-items: center; min-height: 46px; text-align: center; padding: 8px 6px; border-radius: 11px; font-weight: 800; font-size: .98rem; transition: background .15s, color .15s; }
@@ -273,10 +273,14 @@ p { margin: 0 0 1em; }
 @keyframes pop { 0% { transform: translateY(8px) scale(.97); opacity: 0; } 50% { transform: scale(1.02) rotate(-.6deg); opacity: 1; } }
 
 /* ---------- sede ---------- */
-.venue { display: grid; grid-template-columns: 1fr 1.2fr; gap: 44px; align-items: center; }
-.venue__addr { font-family: var(--display); font-size: 1.45rem; font-weight: 700; color: var(--ink); margin: 12px 0 18px; }
-.venue p { color: var(--ink-2); }
-.venue__map { border-radius: var(--radius); overflow: hidden; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--agua); aspect-ratio: 4 / 3; background: var(--paper); }
+.venues { display: grid; grid-template-columns: 1.5fr 1fr; gap: 26px; align-items: start; }
+.venue-card { display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 5px 5px 0 var(--c); overflow: hidden; min-width: 0; }
+.venue-card::before { content: ""; height: 10px; flex: none; background: var(--c); border-bottom: 2px solid var(--ink); }
+.venue-card__body { padding: 24px clamp(18px, 3vw, 28px) 28px; }
+.venue-card h3 { font-size: 1.9rem; font-weight: 800; margin-bottom: 6px; }
+.venue-card p { color: var(--ink-2); margin: 0 0 18px; }
+.venue-card .venue__addr { font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: var(--teal); margin-bottom: 10px; }
+.venue__map { height: 280px; border-bottom: 2px solid var(--ink); background: var(--paper); }
 .venue__map iframe { width: 100%; height: 100%; border: 0; display: block; }
 
 /* ---------- faq ---------- */
@@ -312,7 +316,7 @@ p { margin: 0 0 1em; }
   .pass { position: static; }
   .tickets { grid-template-columns: 1fr; max-width: 520px; }
   .modes { grid-template-columns: 1fr 1fr; }
-  .venue { grid-template-columns: 1fr; }
+  .venues { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   body { font-size: 16.5px; }
