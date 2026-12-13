@@ -3,6 +3,7 @@
 
   /* ===== Datos del camp (editar acá si cambia algo) ===== */
   const WHATSAPP = "5491141989954"; // WhatsApp de inscripciones
+  const PLANILLA = "https://script.google.com/macros/s/AKfycbxXiQ_trSULqOe5coOBVY3Hg_T9_j8N9NfM0tTnAr5XWuek9t3jtYQ3N5iKv9LY3PTVrA/exec"; // dirección de la planilla (termina en /exec). Vacía: no guarda nada
   const DIAS = ["Lun", "Mié", "Jue"]; // confirmado el 2026-12-09
   const SEMANAS = [[4, 6, 7], [11, 13, 14], [18, 20, 21], [25, 27, 28]];
   const GRUPOS = [
@@ -13,7 +14,7 @@
   const MODOS = { dia: "Día suelto", semana: "Semana", quincena: "Quincena", mes: "Mes completo" };
   const SEDES = {
     tigre: { nombre: "Tigre", pass: "El SUM de Tigre", dir: "Av. Liniers 1988", hint: "El SUM, Av. Liniers 1988, Tigre." },
-    pilar: { nombre: "Pilar", pass: "Pilar", dir: "A consultar", hint: "Mismos días y horarios que en Tigre. La ubicación te la pasamos por WhatsApp." },
+    pilar: { nombre: "Pilar", pass: "Pilar, Km 45", dir: "A consultar", hint: "Km 45. Mismos días y horarios que en Tigre. La ubicación exacta te la pasamos por WhatsApp." },
   };
   const TODOS = SEMANAS.flat();
 
@@ -126,7 +127,7 @@
     dia: "Seleccioná los días que quieras, o \"Semana\" para marcar los tres de una vez.",
     semana: "Seleccioná cualquier día de la semana que elijas.",
     quincena: "Seleccioná un día de la primera o de la segunda quincena.",
-    mes: "Las 12 mañanas, del lunes 4 al jueves 28 de enero.",
+    mes: "Las 12 mañanas, del lunes 04/01 al jueves 28/01.",
     null: "Elegí arriba cuántos días, o seleccioná directamente los días sueltos que quieras.",
   };
 
@@ -158,10 +159,10 @@
   function textoFechas() {
     const d = [...sel].sort((a, b) => a - b);
     if (!d.length) return "";
-    if (modo === "mes") return "Mes completo: del 4 al 28 de enero";
-    if (modo === "quincena") return d[0] === 4 ? "Primera quincena: del 4 al 14 de enero" : "Segunda quincena: del 18 al 28 de enero";
-    if (modo === "semana") return `Semana del ${d[0]} al ${d[d.length - 1]} de enero`;
-    return (d.length === 1 ? "Día " : "Días ") + listar(d) + " de enero";
+    if (modo === "mes") return "Mes completo: del 04/01 al 28/01";
+    if (modo === "quincena") return d[0] === 4 ? "Primera quincena: del 04/01 al 14/01" : "Segunda quincena: del 18/01 al 28/01";
+    if (modo === "semana") return `Semana del ${dd(d[0])} al ${dd(d[d.length - 1])}`;
+    return (d.length === 1 ? "Día " : "Días ") + listar(d.map(dd));
   }
 
   /* ===== Entrada en vivo ===== */
@@ -250,6 +251,29 @@
     return t;
   }
 
+  /* ===== Copia en la planilla de Step by Step ===== */
+  let ultimoEnvio = "";
+  function guardar() {
+    if (!PLANILLA) return;
+    const f = form.elements;
+    const origen = $("#origen").hidden ? "" :
+      [(form.querySelector("input[name=origen]:checked") || {}).value, f.origen_quien.value.trim()].filter(Boolean).join(". ");
+    const datos = {
+      sede: SEDES[f.sede.value].nombre, modalidad: MODOS[modo], periodo: periodo(), cantidad: sel.size,
+      chicos: readKids().map(k => ({ nombre: k.nombre, edad: k.edad, grupo: k.grupo ? k.grupo.step : "Fuera de los grupos", sbs: k.sbs })),
+      adulto: f.adulto.value.trim(), celular: f.cel.value.trim(), correo: f.mail.value.trim(),
+      salud: f.salud.value.trim(), origen, comentario: f.comentario.value.trim(),
+    };
+    const huella = JSON.stringify(datos);
+    if (huella === ultimoEnvio) return; // tocó dos veces el botón sin cambiar nada
+    ultimoEnvio = huella;
+    datos.codigo = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    // si la planilla falla, WhatsApp se abre igual
+    fetch(PLANILLA, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(datos) })
+      .catch(() => { ultimoEnvio = ""; });
+  }
+  if (PLANILLA) $("#pass-fine").textContent = "Al tocar el botón guardamos estos datos para organizar el camp y se abre WhatsApp con todo escrito. Solo falta que mandes el mensaje.";
+
   function setBad(input, bad) {
     const field = input.closest(".field");
     field.classList.toggle("is-bad", bad);
@@ -288,6 +312,7 @@
   form.addEventListener("submit", e => {
     e.preventDefault();
     if (!validar()) return;
+    guardar();
     const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje())}`;
     window.open(url, "_blank", "noopener");
   });
