@@ -241,6 +241,25 @@ p { margin: 0 0 1em; }
 .cal__day:disabled { cursor: default; }
 .cal__q { height: 2px; background: repeating-linear-gradient(90deg, var(--rosa) 0 8px, transparent 8px 16px); margin: 6px 0; }
 
+/* ---------- envío y confirmación ---------- */
+.form[hidden], .done[hidden], .send__error[hidden] { display: none; }
+.send { margin-top: 28px; }
+.send__btn { width: 100%; justify-content: center; font-size: 1.25rem; min-height: 66px; padding: 18px 20px; }
+.send__btn[aria-disabled] { opacity: .65; cursor: progress; }
+.send__fine { font-size: .95rem; color: var(--ink-2); text-align: center; margin: 14px 0 0; }
+.send__error { margin-top: 18px; padding: 18px 20px; border: 2px solid var(--ink); border-left-width: 10px; border-radius: 16px; background: #fff; }
+.send__error p { margin: 0; }
+.done { background: #fff; border: 2px solid var(--ink); border-radius: 22px; padding: clamp(22px, 5vw, 40px); box-shadow: 5px 5px 0 var(--verde); }
+.done__tag { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 999px; background: var(--verde); color: var(--ink); font-weight: 800; font-size: .9rem; }
+.done__title { font-family: var(--display); font-weight: 900; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.1; margin: 0 0 12px; color: var(--teal); outline: none; }
+.done__contact { overflow-wrap: anywhere; }
+#done-cel, .done .btn--wa { white-space: nowrap; }
+.done .btn--wa { padding-inline: 12px; }
+@media (max-width: 360px) { .done .btn--wa { font-size: .92rem; gap: 8px; } }
+.done__wa { margin: 26px 0 10px; padding-top: 22px; border-top: 2px dashed #cdbfab; }
+.done__wa h4 { font-family: var(--display); font-size: 1.3rem; margin: 0 0 6px; }
+.send__error a { display: grid; place-items: center; text-align: center; text-decoration: none; }
+
 /* ---------- entrada en vivo ---------- */
 .pass { position: sticky; top: 92px; }
 .pass__card {

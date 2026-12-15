@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="SBS Broadway Camp · Enero 2027 en Tigre y Pilar">
-  <meta property="og:description" content="Colonia de teatro musical de Step by Step. Preinscribite y te pasamos el valor por WhatsApp.">
+  <meta property="og:description" content="Colonia de teatro musical de Step by Step. Preinscribite y te pasamos el valor.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 56,18 56,46 32,60 8,46 8,18' fill='%23121012'/%3E%3Ctext x='32' y='39' font-family='Georgia' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3ESBS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,7 +148,7 @@
           <li style="--c: var(--verde)"><span class="modes__n">6</span><h3>Quincena</h3><p>Del 04/01 al 14/01 o del 18/01 al 28/01.</p></li>
           <li style="--c: var(--amarillo)"><span class="modes__n">12</span><h3>Mes completo</h3><p>Todas las mañanas del camp, del 04/01 al 28/01.</p></li>
         </ol>
-        <p class="modes__note">El número es la cantidad de mañanas. El valor de cada opción te lo mandamos por WhatsApp.</p>
+        <p class="modes__note">El número es la cantidad de mañanas. El valor de cada opción te lo pasamos cuando mandás la preinscripción.</p>
       </div>
     </section>
 
@@ -157,10 +157,11 @@
       <header class="section__head">
         <p class="eyebrow">Preinscripción</p>
         <h2 id="form-title">Reservá tu lugar en el Camp</h2>
-        <p class="section__intro">Al completar el formulario, serás redirigido a WhatsApp con el mensaje armado y listo para enviar. Te responderemos a la brevedad con valores. La inscripción queda finalizada al abonar la seña del 15&nbsp;%.</p>
+        <p class="section__intro">Completá el formulario y tocá "Enviar preinscripción". Te responderemos a la brevedad con valores. La inscripción queda finalizada al abonar la seña del 15&nbsp;%.</p>
       </header>
 
       <div class="booking">
+       <div class="booking__main">
         <form id="form" class="form" novalidate>
           <!-- 1. Chicos -->
           <fieldset class="step">
@@ -237,7 +238,36 @@
               <textarea name="comentario" rows="3" placeholder="Ej.: los hermanos vienen distintos días, la buscan los abuelos…"></textarea>
             </label>
           </fieldset>
+
+          <!-- Envío -->
+          <div class="send">
+            <button type="submit" class="btn btn--primary send__btn" id="enviar">Enviar preinscripción</button>
+            <p class="send__fine">Tus datos le llegan a Step by Step apenas tocás el botón.</p>
+            <div class="send__error" id="send-error" role="alert" hidden>
+              <p><b>No pudimos confirmar el envío.</b> Fijate si tenés conexión y tocá el botón de nuevo. Si sigue sin andar, mandanos los mismos datos por WhatsApp.</p>
+              <a class="btn-ghost btn-ghost--small" id="wa-error" href="https://wa.me/5491141989954" target="_blank" rel="noopener">Mandar los datos por WhatsApp</a>
+            </div>
+          </div>
         </form>
+
+        <!-- Confirmación: reemplaza al formulario cuando la planilla responde que guardó -->
+        <div class="done" id="done" hidden>
+          <p class="done__tag">Preinscripción enviada</p>
+          <h3 class="done__title" id="done-title" tabindex="-1">¡Listo! Ya la recibimos.</h3>
+          <p id="done-text"></p>
+          <p class="done__contact">Tus datos de contacto: <b id="done-cel"></b> y <b id="done-mail"></b></p>
+          <div class="done__wa">
+            <h4>¿Querés una respuesta más rápida?</h4>
+            <p>También podés escribirnos por WhatsApp. Es opcional: la preinscripción ya está enviada.</p>
+            <a class="btn btn--wa" id="wa-ok" href="https://wa.me/5491141989954" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.3z"/></svg>
+              Escribir por WhatsApp
+            </a>
+          </div>
+          <button type="button" class="btn-ghost btn-ghost--small" id="otra">Hacer otra preinscripción</button>
+        </div>
+
+       </div>
 
         <!-- Entrada en vivo -->
         <aside class="pass" aria-label="Así queda tu preinscripción">
@@ -260,14 +290,6 @@
             <p class="pass__dates" id="pass-dates">Elegí los días en el calendario</p>
            </div>
           </div>
-
-          <button type="submit" form="form" class="btn btn--wa">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.3z"/></svg>
-            Enviar preinscripción por WhatsApp
-          </button>
-          <p class="pass__fine" id="pass-fine">Se abre WhatsApp con todo escrito. Hasta que no lo mandás, no se envía nada.</p>
-          <button type="button" class="btn-ghost btn-ghost--small" id="copy">Copiar el mensaje</button>
-          <p class="pass__copied" id="copied" role="status" hidden>Mensaje copiado. Pegalo en un chat de WhatsApp al +54 9 11 4198-9954.</p>
         </aside>
       </div>
     </section>
@@ -312,11 +334,11 @@
       </header>
       <details>
         <summary>¿Cuánto es el arancel?</summary>
-        <p>Depende de si venís un día suelto, una semana, una quincena o el mes completo. Mandá la preinscripción y te pasamos el valor por WhatsApp.</p>
+        <p>Depende de si venís un día suelto, una semana, una quincena o el mes completo. Mandá la preinscripción y te respondemos con el valor.</p>
       </details>
       <details>
         <summary>¿La preinscripción ya reserva el lugar?</summary>
-        <p>Es el primer paso. La inscripción queda hecha cuando abonás la seña del 15&nbsp;% del valor del período que elegiste (día, semana, quincena o mes). Te pasamos los datos por WhatsApp.</p>
+        <p>Es el primer paso. La inscripción queda hecha cuando abonás la seña del 15&nbsp;% del valor del período que elegiste (día, semana, quincena o mes). Te pasamos los datos cuando te respondemos.</p>
       </details>
       <details>
         <summary>Tengo dos hijos de edades distintas, ¿pueden ir?</summary>

@@ -3,7 +3,7 @@
 
   /* ===== Datos del camp (editar acá si cambia algo) ===== */
   const WHATSAPP = "5491141989954"; // WhatsApp de inscripciones
-  const PLANILLA = "https://script.google.com/macros/s/AKfycbxXiQ_trSULqOe5coOBVY3Hg_T9_j8N9NfM0tTnAr5XWuek9t3jtYQ3N5iKv9LY3PTVrA/exec"; // dirección de la planilla (termina en /exec). Vacía: no guarda nada
+  const PLANILLA = "https://script.google.com/macros/s/AKfycbxXiQ_trSULqOe5coOBVY3Hg_T9_j8N9NfM0tTnAr5XWuek9t3jtYQ3N5iKv9LY3PTVrA/exec"; // dirección de la planilla (termina en /exec).
   const DIAS = ["Lun", "Mié", "Jue"]; // confirmado el 2026-12-09
   const SEMANAS = [[4, 6, 7], [11, 13, 14], [18, 20, 21], [25, 27, 28]];
   const GRUPOS = [
@@ -187,7 +187,7 @@
     kids.forEach(k => {
       const g = $(".kid__group", k.el);
       if (k.grupo) { g.innerHTML = `<i style="background:${k.grupo.color}"></i><span>${k.grupo.step} · ${k.grupo.horario}</span>`; }
-      else if (k.edad) { g.innerHTML = `<i></i><span>El camp es de 6 a 17 años. Mandalo igual y lo vemos por WhatsApp.</span>`; }
+      else if (k.edad) { g.innerHTML = `<i></i><span>El camp es de 6 a 17 años. Mandalo igual y lo vemos.</span>`; }
       else { g.innerHTML = `<i></i><span>Elegí la edad y te decimos el grupo</span>`; }
     });
 
@@ -226,7 +226,7 @@
   form.addEventListener("input", () => update());
   form.addEventListener("change", () => update());
 
-  function mensaje() {
+  function mensaje(yaEnviada) {
     const f = form.elements;
     const kids = readKids();
     const lineas = kids.map(k => {
@@ -236,7 +236,7 @@
     });
     const plural = kids.length > 1;
     const quien = listar(kids.map(k => k.nombre.split(" ")[0]));
-    let t = `Hola! Quiero preinscribir a ${quien} al SBS Broadway Camp (enero 2027, sede ${SEDES[f.sede.value].nombre}).\n\n`;
+    let t = `Hola! ${yaEnviada ? "Ya envié la preinscripción de" : "Quiero preinscribir a"} ${quien} al SBS Broadway Camp (enero 2027, sede ${SEDES[f.sede.value].nombre}).\n\n`;
     t += `*${plural ? "Chicos" : "Artista"}*\n${lineas.join("\n")}\n\n`;
     t += `*Período:* ${periodo()} (${sel.size} ${sel.size === 1 ? "mañana" : "mañanas"})\n\n`;
     t += `*Adulto responsable:* ${f.adulto.value.trim()}\n*Celular:* ${f.cel.value.trim()}\n*Correo:* ${f.mail.value.trim()}\n`;
@@ -251,10 +251,9 @@
     return t;
   }
 
-  /* ===== Copia en la planilla de Step by Step ===== */
-  let ultimoEnvio = "";
-  function guardar() {
-    if (!PLANILLA) return;
+  /* ===== Guardado en la planilla de Step by Step ===== */
+  let ultimo = { huella: "", codigo: "" };
+  async function guardar() {
     const f = form.elements;
     const origen = $("#origen").hidden ? "" :
       [(form.querySelector("input[name=origen]:checked") || {}).value, f.origen_quien.value.trim()].filter(Boolean).join(". ");
@@ -264,15 +263,17 @@
       adulto: f.adulto.value.trim(), celular: f.cel.value.trim(), correo: f.mail.value.trim(),
       salud: f.salud.value.trim(), origen, comentario: f.comentario.value.trim(),
     };
+    // si reintenta con los mismos datos va el mismo código, y la planilla no lo repite
     const huella = JSON.stringify(datos);
-    if (huella === ultimoEnvio) return; // tocó dos veces el botón sin cambiar nada
-    ultimoEnvio = huella;
-    datos.codigo = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-    // si la planilla falla, WhatsApp se abre igual
-    fetch(PLANILLA, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(datos) })
-      .catch(() => { ultimoEnvio = ""; });
+    if (huella !== ultimo.huella) ultimo = { huella, codigo: Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
+    const corte = new AbortController();
+    const reloj = setTimeout(() => corte.abort(), 25000);
+    try {
+      const r = await fetch(PLANILLA, { method: "POST", body: JSON.stringify({ ...datos, codigo: ultimo.codigo }), signal: corte.signal });
+      return ["ok", "ya estaba"].includes((await r.text()).trim());
+    } catch { return false; }
+    finally { clearTimeout(reloj); }
   }
-  if (PLANILLA) $("#pass-fine").textContent = "Al tocar el botón guardamos estos datos para organizar el camp y se abre WhatsApp con todo escrito. Solo falta que mandes el mensaje.";
 
   function setBad(input, bad) {
     const field = input.closest(".field");
@@ -309,18 +310,46 @@
 
   form.addEventListener("input", e => { if (e.target.closest(".field.is-bad")) setBad(e.target, false); });
 
-  form.addEventListener("submit", e => {
+  const linkWa = yaEnviada => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje(yaEnviada))}`;
+  const boton = $("#enviar");
+  let enviando = false;
+
+  form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (!validar()) return;
-    guardar();
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje())}`;
-    window.open(url, "_blank", "noopener");
+    if (enviando || !validar()) return;
+    enviando = true;
+    $("#send-error").hidden = true;
+    boton.setAttribute("aria-disabled", "true");
+    boton.textContent = "Enviando…";
+    const respaldo = linkWa(false), okWa = linkWa(true);
+    const f = form.elements, pilar = f.sede.value === "pilar", cel = f.cel.value.trim(), mail = f.mail.value.trim();
+    const ok = await guardar();
+    enviando = false;
+    boton.removeAttribute("aria-disabled");
+    boton.textContent = "Enviar preinscripción";
+    if (!ok) {
+      $("#wa-error").href = respaldo;
+      $("#send-error").hidden = false;
+      return;
+    }
+    $("#done-text").textContent = `Te vamos a escribir para pasarte el valor${pilar ? ", la ubicación" : ""} y los datos para la seña.`;
+    $("#done-cel").textContent = cel;
+    $("#done-mail").textContent = mail;
+    $("#wa-ok").href = okWa;
+    form.hidden = true;
+    $("#done").hidden = false;
+    $("#done-title").focus({ preventScroll: true });
+    $("#done").scrollIntoView({ block: "center" });
   });
 
-  $("#copy").addEventListener("click", async () => {
-    if (!validar()) return;
-    try { await navigator.clipboard.writeText(mensaje()); $("#copied").hidden = false; }
-    catch { prompt("Copiá el mensaje:", mensaje()); }
+  $("#otra").addEventListener("click", () => {
+    form.reset();
+    kidsBox.innerHTML = ""; kidSeq = 0; modo = null; sel = new Set();
+    pass.hidden = true;
+    $("#done").hidden = true;
+    form.hidden = false;
+    addKid();
+    $("#preinscripcion").scrollIntoView();
   });
 
   /* ===== Botón fijo en celular: se esconde cerca del formulario ===== */
