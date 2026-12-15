@@ -170,7 +170,9 @@ p { margin: 0 0 1em; }
 .modes__note { margin-top: 22px; color: var(--ink-2); font-size: 1rem; }
 
 /* ---------- formulario ---------- */
-.booking { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+.booking { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 760px; margin-inline: auto; }
+#preinscripcion .section__head { max-width: 760px; margin-inline: auto; text-align: center; }
+#preinscripcion .section__intro { margin-inline: auto; }
 .form { display: grid; gap: 24px; min-width: 0; }
 .step { border: 2px solid var(--ink); border-radius: var(--radius); padding: 26px clamp(18px, 3vw, 28px) 28px; margin: 0; background: #fff; min-width: 0; box-shadow: 5px 5px 0 var(--c); }
 .step:nth-of-type(1) { --c: var(--lila); } .step:nth-of-type(2) { --c: var(--agua); } .step:nth-of-type(3) { --c: var(--verde); } .step:nth-of-type(4) { --c: var(--amarillo); }
@@ -247,6 +249,11 @@ p { margin: 0 0 1em; }
 .send__btn { width: 100%; justify-content: center; font-size: 1.25rem; min-height: 66px; padding: 18px 20px; }
 .send__btn[aria-disabled] { opacity: .65; cursor: progress; }
 .send__fine { font-size: .95rem; color: var(--ink-2); text-align: center; margin: 14px 0 0; }
+.send__ask { margin-top: 26px; padding-top: 22px; border-top: 2px dashed #cdbfab; text-align: center; }
+.send__ask p { margin: 0 0 12px; font-weight: 700; }
+.btn--ask { background: #fff; color: var(--ink); }
+.btn--ask svg { color: var(--wa); }
+.btn--ask:hover { background: var(--paper-2); }
 .send__error { margin-top: 18px; padding: 18px 20px; border: 2px solid var(--ink); border-left-width: 10px; border-radius: 16px; background: #fff; }
 .send__error p { margin: 0; }
 .done { background: #fff; border: 2px solid var(--ink); border-radius: 22px; padding: clamp(22px, 5vw, 40px); box-shadow: 5px 5px 0 var(--verde); }
@@ -255,13 +262,13 @@ p { margin: 0 0 1em; }
 .done__contact { overflow-wrap: anywhere; }
 #done-cel, .done .btn--wa { white-space: nowrap; }
 .done .btn--wa { padding-inline: 12px; }
-@media (max-width: 360px) { .done .btn--wa { font-size: .92rem; gap: 8px; } }
+@media (max-width: 360px) { .done .btn--wa, .btn--ask { font-size: .92rem; gap: 8px; padding-inline: 10px; } }
 .done__wa { margin: 26px 0 10px; padding-top: 22px; border-top: 2px dashed #cdbfab; }
 .done__wa h4 { font-family: var(--display); font-size: 1.3rem; margin: 0 0 6px; }
 .send__error a { display: grid; place-items: center; text-align: center; text-decoration: none; }
 
 /* ---------- entrada en vivo ---------- */
-.pass { position: sticky; top: 92px; }
+.pass { width: 100%; max-width: 460px; margin-inline: auto; }
 .pass__card {
   margin-bottom: 22px; color: #fff;
   filter: drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)) drop-shadow(5px 5px 0 var(--amarillo-flyer));
@@ -331,8 +338,6 @@ p { margin: 0 0 1em; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
-  .booking { grid-template-columns: 1fr; }
-  .pass { position: static; }
   .tickets { grid-template-columns: 1fr; max-width: 520px; }
   .modes { grid-template-columns: 1fr 1fr; }
   .venues { grid-template-columns: 1fr; }
